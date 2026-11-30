@@ -28,7 +28,10 @@ window.SITE = {
       title: "About",
       subtitle: "Entrance. Take your shoes off.",
       blocks: [
-        { type: "p", text: "Hello there. My name is Elvis Han. I am a master's student in Health Data Science at UCSF (2026 to 2028), where I work in the TECH Lab with Peter Washington on the evaluation of large language models in digital health research. I am also an exchange student in Biomedical Data Science at Stanford University. I received my B.A. in Public Health Studies and Economics, with a minor in Applied Mathematics and Statistics, from Johns Hopkins University (2026), where I worked with Seth Richards-Shubik on Medicare readmission policy." },
+        /* TODO [CONFIRM wording]: the degree sentences that were in this paragraph were replaced by the affiliation line below;
+           the TECH Lab and Johns Hopkins advisor clauses were kept. */
+        { type: "p", text: "Hello there. My name is Elvis Han. I work in the TECH Lab at UCSF with Peter Washington on the evaluation of large language models in digital health research, and at Johns Hopkins I worked with Seth Richards-Shubik on Medicare readmission policy." },
+        { type: "p", text: "MS in Health Data Science, UCSF (2026 to 2028), and visiting exchange student at Stanford. BA in Public Health Studies and Economics, minor in Applied Mathematics and Statistics, Johns Hopkins (2026)." },
         { type: "p", text: "Previously, I worked at the U.S. Food and Drug Administration (Office of the Commissioner), JPMorgan Chase, CTIC Capital, and the Gladstone Institutes." },
         { type: "p", text: "I am currently studying whether large language models can serve as substitutes for human study participants, and I am beginning a first-authored capstone (fall 2026 to June 2028) that I am open to conducting with an industry or academic research partner." },
       ],
