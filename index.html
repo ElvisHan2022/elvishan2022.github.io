@@ -16,6 +16,9 @@
     try { v = localStorage.getItem("view"); } catch (e) {}
     if (q) v = q[1];
     if (v !== "room" || matchMedia("(max-width: 820px)").matches) document.documentElement.classList.add("simple");
+    /* light/dark: a saved choice wins, otherwise the system setting applies */
+    var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
   })();
 </script>
 </head>
@@ -117,28 +120,20 @@
 </main>
 
 <!-- simple page: the default view on desktop and the only view on phones.
-     Laid out like vivekpanyam.com (name top-left, a few links top-right, a short
-     greeting in large light type), over a forest painting, in Frieren-style serif type.
-     Built by room.js from content.js. -->
+     A flat single column modeled on marcoya.ng: serif name and section heads, monospace text,
+     title-and-date rows, light or dark. Built by room.js from content.js. -->
 <div class="m-site" id="m-site">
-  <div class="s-bg" aria-hidden="true"></div>
-  <header class="s-top">
-    <a class="s-logo" href="#top" id="s-logo"></a>
-    <nav class="s-nav" aria-label="Sections">
-      <a href="#research">Research</a>
-      <a href="#publications">Papers</a>
-      <a href="#contact">Contact</a>
-      <button type="button" class="s-room" data-view="room">Room</button>
-    </nav>
-  </header>
+  <nav class="s-tools" aria-label="Page options">
+    <button type="button" class="s-tool s-room" data-view="room">room</button>
+    <button type="button" class="s-tool" id="s-theme" aria-label="Switch light or dark mode"></button>
+  </nav>
   <main class="s-page" id="top">
-    <p class="s-lead" id="s-lead"></p>
-    <div id="s-about"></div>
+    <section class="s-intro">
+      <h1 id="s-name"></h1>
+      <div id="s-about"></div>
+      <ul class="s-links" id="s-links"></ul>
+    </section>
     <div id="s-sections"></div>
-    <footer class="s-foot">
-      <p class="s-sign" id="s-sign"></p>
-      <p id="s-foot"></p>
-    </footer>
   </main>
 </div>
 

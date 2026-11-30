@@ -3,7 +3,7 @@
    Chrome panels (directory, help, status, tools) share the
    --chrome-* variables below. Change those six lines only.
    ========================================================= */
-@import url("https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Lora:wght@400;500&display=swap");
 
 .room-page {
   --ground: #1a1712;
@@ -462,71 +462,71 @@ html:has(.room-page.fill) { overflow: hidden; height: 100%; }
 }
 
 /* ---------- simple page (html.simple): default on desktop, only view on phones ----------
-   Laid out like vivekpanyam.com over a forest painting. Type follows the Frieren title
-   card: Cinzel for the name and headings, Cormorant Garamond for everything else. */
+   Flat single column modeled on marcoya.ng: Lora for the name and section heads,
+   IBM Plex Mono for everything else, title-and-date rows, light or dark.
+   Theme: data-theme on <html> (saved choice) wins; otherwise the system setting. */
 .m-site { display: none; }
 html.simple, html.simple body.room-page.fill { overflow: visible; height: auto; }
 html.simple .room-page .room-stage, html.simple .room-page .colophon { display: none; }
+html.simple body.room-page { background: var(--s-bg); }
+:root {
+  --s-serif: "Lora", Georgia, "Times New Roman", serif;
+  --s-mono: "IBM Plex Mono", "Courier New", Courier, monospace;
+  --s-text: #1a1a1a; --s-muted: #555; --s-underline: #b5b5b5; --s-bg: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --s-text: #e4e4e4; --s-muted: #9a9a9a; --s-underline: #555; --s-bg: #111; }
+}
+:root[data-theme="dark"] { --s-text: #e4e4e4; --s-muted: #9a9a9a; --s-underline: #555; --s-bg: #111; }
 html.simple .room-page .m-site {
-  --s-title: "Cinzel", "Trajan Pro", Georgia, serif;
-  --s-body: "Cormorant Garamond", "EB Garamond", Georgia, serif;
-  --s-ink: #2b2b25; --s-soft: #5d5a4e; --s-line: rgba(60,70,40,.18); --s-accent: #3f5a2c;
-  display: block; min-height: 100vh; position: relative; color: var(--s-ink);
-  font-family: var(--s-body); -webkit-font-smoothing: antialiased;
+  display: block; min-height: 100vh; padding: 0 1.25rem 5rem;
+  background: var(--s-bg); color: var(--s-text);
+  font-family: var(--s-mono); font-size: 0.9rem; line-height: 1.65;
 }
-.s-bg {
-  position: fixed; inset: 0; z-index: 0;
-  background: #6d9a5c url("img/forest.jpg") center / cover no-repeat;
-  background-image: image-set(url("img/forest.webp") type("image/webp"), url("img/forest.jpg") type("image/jpeg"));
+.m-site a { color: inherit; text-decoration: underline; text-decoration-color: var(--s-underline); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color .15s; }
+.m-site a:hover { text-decoration-color: currentColor; }
+.m-site ::selection { background: var(--s-text); color: var(--s-bg); }
+.s-tools { position: absolute; top: 1.1rem; right: 1.25rem; display: flex; gap: 1.1rem; }
+.s-tool {
+  font: inherit; font-size: 0.85rem; color: var(--s-muted); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--s-underline); text-underline-offset: 3px;
 }
-/* a soft shade at the top so the name and links stay readable over bright leaves */
-.s-bg::after { content: ""; position: absolute; inset: 0 0 auto; height: 200px; background: linear-gradient(rgba(10,30,15,.5), transparent); }
-.s-top {
-  position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between;
-  padding: 34px 48px; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.45);
-}
-.s-logo { font-family: var(--s-title); font-size: 26px; font-weight: 500; letter-spacing: .08em; color: #fff; text-decoration: none; }
-.s-nav { display: flex; align-items: center; gap: 34px; }
-.s-nav a, .s-room {
-  font-family: var(--s-body); font-size: 21px; font-weight: 500; color: #fff; text-decoration: none;
-  background: none; border: 0; padding: 0; cursor: pointer; text-shadow: inherit;
-}
-.s-nav a:hover, .s-room:hover { text-decoration: underline; text-underline-offset: 5px; }
-.s-page {
-  position: relative; z-index: 1; max-width: 760px; margin: 26vh auto 90px; padding: 52px 60px 36px;
-  background: rgba(250,248,240,.9); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  font-size: 20px; line-height: 1.6;
-}
-.s-lead { font-size: 36px; line-height: 1.35; font-weight: 400; margin: 0 0 24px; color: var(--s-ink); }
-.s-lead strong { font-weight: 600; }
-.s-page p { margin: 0 0 18px; }
-.s-page a { color: var(--s-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.s-page a:hover { color: var(--s-accent); }
-.s-sec { margin-top: 46px; }
+.s-tool:hover { color: var(--s-text); text-decoration-color: currentColor; }
+.s-page { max-width: 42rem; margin: 0 auto; }
+.s-intro { padding-top: 4.5rem; }
+.s-page h1, .s-page h2, .s-page h3 { margin: 0; font-weight: 400; }
+.s-page h1 { font-family: var(--s-serif); font-size: 2.25rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; margin-bottom: 0.6rem; }
+.s-page p { margin: 0 0 0.9rem; text-wrap: pretty; }
+.s-muted { color: var(--s-muted); }
+.s-links { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; }
+.s-links li:not(:last-child)::after { content: "/"; margin: 0 0.6em; color: var(--s-muted); }
+.s-sec { padding-top: 2.75rem; }
 .s-sec h2 {
-  font-family: var(--s-title); font-size: 19px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
-  margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--s-line); color: var(--s-ink);
+  font-family: var(--s-serif); font-size: 1.15rem; text-transform: lowercase;
+  margin-bottom: 1.1rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--s-text);
 }
-.s-item { margin: 0 0 24px; }
-.s-item h3 { font-family: var(--s-body); font-size: 22px; font-weight: 600; line-height: 1.3; margin: 0 0 2px; }
-.s-meta { font-size: 17px; font-style: italic; color: var(--s-soft); margin: 0 0 6px !important; }
-.s-item p:last-child { margin-bottom: 0; }
-.s-links { font-size: 19px; }
-.s-foot { margin-top: 50px; color: var(--s-soft); font-size: 16px; }
-.s-sign { font-family: var(--s-title); font-size: 22px; letter-spacing: .08em; color: var(--s-ink); margin: 0 0 4px !important; }
+.s-entry + .s-entry { margin-top: 1.75rem; }
+.s-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; }
+.s-head h3 { font-size: 0.9rem; font-weight: 500; text-wrap: pretty; }
+.s-right { flex-shrink: 0; max-width: 40%; text-align: right; font-size: 0.85rem; color: var(--s-muted); font-variant-numeric: tabular-nums; }
+.s-right a { color: var(--s-text); }
+.s-entry .s-meta { margin: 0.15rem 0 0; font-size: 0.85rem; color: var(--s-muted); }
+.s-sec > .s-meta { font-size: 0.85rem; color: var(--s-muted); }
+.s-entry > p:not(.s-meta) { margin: 0.4rem 0 0; }
 
 @media (max-width: 820px) {
   html, body.room-page.fill { overflow: visible; height: auto; }
   .room-page .room-stage, .room-page .colophon { display: none; }
   .room-page .m-site { display: block; }
   .s-room { display: none; }
-  .s-top { padding: 20px 20px; flex-wrap: wrap; gap: 8px 20px; }
-  .s-logo { font-size: 21px; }
-  .s-nav { gap: 18px; }
-  .s-nav a { font-size: 18px; }
-  .s-page { margin: 16vh 12px 40px; padding: 32px 22px 24px; font-size: 18.5px; }
-  .s-lead { font-size: 25px; }
-  .s-item h3 { font-size: 20px; }
+}
+@media (max-width: 600px) {
+  html.simple .room-page .m-site { padding: 0 1rem 3rem; font-size: 0.85rem; }
+  .s-intro { padding-top: 3.25rem; }
+  .s-page h1 { font-size: 1.85rem; }
+  .s-sec { padding-top: 2.25rem; }
+  .s-head { flex-direction: column; gap: 0; }
+  .s-right { max-width: none; text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {

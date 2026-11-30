@@ -366,53 +366,53 @@
   const isSimple = () => document.documentElement.classList.contains("simple");
   const blocksOf = id => ((roomById[id] || {}).blocks || []);
   const L = S.links || {};
-  $("#s-logo").textContent = S.name;
-  $("#s-sign").textContent = S.name;
-  /* first About paragraph is the greeting; the name inside it is set in bold */
-  const aboutPs = blocksOf("about").filter(b => b.type === "p").map(b => b.text);
-  /* the greeting up to the end of the sentence with the name is set large, like Vivek's opening line */
+  $("#s-name").textContent = S.name;
   const sAbout = $("#s-about");
-  if (aboutPs.length) {
-    const first = aboutPs[0], at = first.indexOf(S.name);
-    const cut = at >= 0 ? first.indexOf(".", at + S.name.length) + 1 : 0;
-    const lead = $("#s-lead");
-    if (cut > 0) {
-      lead.append(first.slice(0, at), el("strong", {}, S.name), first.slice(at + S.name.length, cut));
-      const restText = first.slice(cut).trim(); if (restText) sAbout.append(el("p", {}, restText));
-    } else lead.append(first);
-  }
-  aboutPs.slice(1).forEach(t => sAbout.append(el("p", {}, t)));
+  blocksOf("about").filter(b => b.type === "p").forEach(b => sAbout.append(el("p", { class: "s-muted" }, b.text)));
+  const sLinks = $("#s-links");
+  [[L.email, L.email && "mailto:" + L.email], [L.email2, L.email2 && "mailto:" + L.email2], ["linkedin", L.linkedin], ["github", L.github], ["scholar", L.scholar]]
+    .filter(([, h]) => h)
+    .forEach(([t, h]) => sLinks.append(el("li", {}, el("a", { href: h, target: h.startsWith("mailto") ? "_self" : "_blank", rel: "noopener noreferrer" }, t))));
 
   const sSecs = $("#s-sections");
   const section = (id, title) => { const sec = el("section", { class: "s-sec", id }, el("h2", {}, title)); sSecs.append(sec); return sec; };
-  const titled = (title, link) => link ? el("a", { href: link, target: "_blank", rel: "noopener" }, title) : title;
-  const entries = (id, title) => {
-    const items = blocksOf(id).filter(b => b.type === "entry"); if (!items.length) return;
+  /* one row: title on the left, a short note (status or link) on the right, details below */
+  const row = (title, right, below, text) => el("div", { class: "s-entry" },
+    el("div", { class: "s-head" }, el("h3", {}, title), right ? el("span", { class: "s-right" }, right) : null),
+    below && [].concat(below).length ? el("p", { class: "s-meta" }, ...[].concat(below)) : null,
+    text ? el("p", {}, text) : null);
+  const ext = (href, label) => el("a", { href, target: "_blank", rel: "noopener noreferrer" }, label);
+  const linkLabel = href => /github\.com/.test(href) ? "github" : "link";
+
+  if (S.now) {
+    const sec = section("now", "now");
+    sec.append(el("p", {}, S.now));
+    if (S.nowUpdated) sec.append(el("p", { class: "s-meta" }, "Updated " + S.nowUpdated + "."));
+  }
+  [["research", "research"], ["publications", "publications"], ["builds", "builds"]].forEach(([id, title]) => {
+    const items = blocksOf(id).filter(b => b.type === "entry" || b.type === "pub"); if (!items.length) return;
     const sec = section(id, title);
-    items.forEach(e => sec.append(el("article", { class: "s-item" },
-      el("h3", {}, titled(e.title, e.link)), e.meta ? el("p", { class: "s-meta" }, e.meta) : null, e.text ? el("p", {}, e.text) : null)));
-  };
-  entries("research", "Research");
-  const pubs = blocksOf("publications").filter(b => b.type === "pub");
-  if (pubs.length) {
-    const sec = section("publications", "Publications");
-    pubs.forEach(p => sec.append(el("article", { class: "s-item" },
-      el("h3", {}, titled(p.title, p.link)),
-      el("p", { class: "s-meta" }, [p.venue, p.status].filter(Boolean).join(" · ")),
-      p.text ? el("p", {}, p.text) : null)));
-  }
-  entries("builds", "Builds");
+    items.forEach(b => sec.append(b.type === "pub"
+      ? row(b.title, b.status || "", [b.venue, b.link ? ext(b.link, linkLabel(b.link)) : null].filter(Boolean).reduce((a, x, i) => (i && a.push(" · "), a.push(x), a), []), b.text)
+      : row(b.title, b.link ? ext(b.link, linkLabel(b.link)) : "", b.meta, b.text)));
+  });
   if (reading.length) {
-    const sec = section("books", "Reading");
-    sec.append(el("p", {}, reading.map(b => b.title + (b.author ? " by " + b.author : "")).join(", ") + "."));
+    const sec = section("reading", "reading");
+    sec.append(el("p", {}, reading.map(b => b.title + (b.author ? " (" + b.author + ")" : "")).join(", ") + "."));
   }
-  const contact = section("contact", "Contact");
-  const cl = el("p", { class: "s-links" });
-  [[L.email, L.email && "mailto:" + L.email], [L.email2, L.email2 && "mailto:" + L.email2], ["GitHub", L.github], ["LinkedIn", L.linkedin], ["Google Scholar", L.scholar]]
-    .filter(([, h]) => h)
-    .forEach(([t, h], i) => { if (i) cl.append(" · "); cl.append(el("a", { href: h, target: h.startsWith("mailto") ? "_self" : "_blank", rel: "noopener" }, t)); });
-  contact.append(cl);
-  $("#s-foot").textContent = [S.location, new Date().getFullYear()].filter(Boolean).join(" · ");
+
+  /* light / dark switch */
+  const themeBtn = $("#s-theme");
+  const effectiveTheme = () => document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const paintThemeBtn = () => { themeBtn.textContent = effectiveTheme() === "dark" ? "light" : "dark"; };
+  themeBtn.addEventListener("click", () => {
+    const next = effectiveTheme() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paintThemeBtn();
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintThemeBtn);
+  paintThemeBtn();
 
   /* view switch */
   function setView(v) {
