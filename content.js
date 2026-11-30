@@ -103,17 +103,34 @@ window.SITE = {
       subtitle: "Study. Papers and abstracts.",
       blocks: [
         { type: "pub-legend" },
+        /* TODO [CONFIRM title]: title below is taken from the nurse-stress-analysis repo (paper/main.tex). [CONFIRM co-authors]: repo lists Eric Guan. */
         { type: "pub",
           title: "Pretraining and self-supervised learning for detecting nurse stress from wearables",
-          venue: "NewInML workshop at NeurIPS 2026 · with Eric Guan",
-          status: "Accepted, NeurIPS 2026 workshop",
+          venue: "Poster, NeurIPS 2026 Workshop: New in ML, December 2026 · with Eric Guan",
+          status: "Accepted",
           link: "https://github.com/ElvisHan2022/nurse-stress-analysis",
-          text: "Constructs and validates an activity-matched comparison group for positive-only wearable stress labels and shows that masked-reconstruction pretraining over 1,238 unlabeled hours does not improve on a supervised baseline (AUC 0.77)." },
+          text: "Positive-unlabeled learning with self-supervised pretraining and leave-one-subject-out evaluation on the 15-nurse E4 dataset." },
+        /* TODO [CONFIRM title] [CONFIRM one-line description and co-authors] */
+        { type: "pub",
+          title: "Abstention paper [title to confirm]",
+          venue: "Poster, NeurIPS 2026 Workshop: New in ML, December 2026",
+          status: "Accepted",
+          text: "" },
+        /* TODO [CONFIRM]: the brief lists two New in ML posters (nurse stress and abstention). Is this entry the
+           abstention paper, a third accepted paper, or no longer at New in ML? Merge or update before publishing. */
         { type: "pub",
           title: "A provenance-aware platform for rare disease drug repurposing",
           venue: "NewInML workshop at NeurIPS 2026",
           status: "Accepted, NeurIPS 2026 workshop",
           text: "Ranks existing therapeutics against rare disease targets by integrating Open Targets, ClinicalTrials.gov, and Convoke, and traces each recommendation to the rule that produced it." },
+        /* TODO [CONFIRM venue and current status]. If this is the same work as the BBSW sleep onset latency abstract below, merge them.
+           Title in the brief began "N/Early ..."; the "N/" was dropped as a likely typo. */
+        { type: "pub",
+          title: "Early Sleep-Stage Shifts Following Semaglutide and Tirzepatide Initiation",
+          venue: "Research abstract, second author · All of Us Fitbit and EHR data",
+          status: "Submitted, Oct 2026",
+          text: "I built the analytic cohort in SQL." },
+        /* TODO [CONFIRM outcome]: the brief says this BBSW abstract now has an outcome but does not state it; status left as submitted. */
         { type: "pub",
           title: "Sleep onset latency after GLP-1 initiation in adults with obesity: evidence from All of Us",
           venue: "Bay Area Biotech-Pharma Statistics Workshop 2026 (poster)",
