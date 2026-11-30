@@ -492,6 +492,8 @@ html.simple .room-page .m-site {
   text-decoration: underline; text-decoration-color: var(--s-underline); text-underline-offset: 3px;
 }
 .s-tool:hover { color: var(--s-text); text-decoration-color: currentColor; }
+.s-tool[aria-pressed="true"] { color: var(--s-text); text-decoration-color: currentColor; }
+.s-sep { color: var(--s-underline); }
 .s-page { max-width: 42rem; margin: 0 auto; }
 .s-intro { padding-top: 4.5rem; }
 .s-page h1, .s-page h2, .s-page h3 { margin: 0; font-weight: 400; }
