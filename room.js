@@ -380,16 +380,12 @@
     el("div", { class: "s-head" }, el("h3", {}, title), right ? el("span", { class: "s-right" }, right) : null),
     below && [].concat(below).length ? el("p", { class: "s-meta" }, ...[].concat(below)) : null,
     text ? el("p", {}, text) : null);
-  /* each section head carries a small kanji mark, like the objects in the room */
-  const KANJI = { experience: "経歴", research: "研究", publications: "論文", builds: "制作", education: "学歴", coursework: "履修" };
-  const sec = (root, id, title) => { const x = el("section", { class: "s-sec", id }, el("h2", {}, el("span", { class: "s-kanji", "aria-hidden": "true" }, KANJI[id] || ""), title)); root.append(x); return x; };
+  const sec = (root, id, title) => { const x = el("section", { class: "s-sec", id }, el("h2", {}, title)); root.append(x); return x; };
   const items = id => blocksOf(id).filter(b => b.type === "entry" || b.type === "pub");
 
   /* name, one line, links, then short rows; entries marked simple: false stay in the room only */
   const simple = $("#s-simple");
-  simple.append(el("section", { class: "s-intro" },
-    el("button", { type: "button", class: "s-thumb", "data-view": "room", "aria-label": "Open the painted room" }, el("img", { src: "img/home-small.jpg", alt: "", width: "1344", height: "760", decoding: "async" })),
-    el("div", {}, el("h1", {}, S.name), S.blurb ? el("p", { class: "s-muted" }, S.blurb) : null, contactLinks())));
+  simple.append(el("section", { class: "s-intro" }, el("div", {}, el("h1", {}, S.name), S.blurb ? el("p", { class: "s-muted" }, S.blurb) : null, contactLinks())));
   if ((S.experience || []).length) {
     const x = sec(simple, "experience", "experience");
     S.experience.forEach(e => x.append(row(e.role, e.when, null, e.blurb)));

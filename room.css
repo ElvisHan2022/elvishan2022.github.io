@@ -3,7 +3,7 @@
    Chrome panels (directory, help, status, tools) share the
    --chrome-* variables below. Change those six lines only.
    ========================================================= */
-@import url("https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;1,400&family=Caladea:wght@400;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&display=swap");
 
 .room-page {
   --ground: #1a1712;
@@ -462,8 +462,7 @@ html:has(.room-page.fill) { overflow: hidden; height: 100%; }
 }
 
 /* ---------- simple page (html.simple): default on desktop, only view on phones ----------
-   The room's own materials on a plain page: washi paper and ink by day, indigo night
-   and gold by dark; Zen Old Mincho heads with small red kanji marks, Newsreader text.
+   Plain white (or plain dark) page: Cambria heads, Source Sans light text.
    Section names sit in a left margin column on wide screens.
    Theme: data-theme on <html> (saved choice) wins; otherwise the system setting. */
 .m-site { display: none; }
@@ -471,42 +470,44 @@ html:has(.room-page.fill) { overflow: hidden; height: 100%; }
 html.simple, html.simple:has(.room-page.fill), html.simple body.room-page.fill { overflow: visible; height: auto; }
 html.simple .room-page .room-stage, html.simple .room-page .colophon { display: none; }
 html.simple body.room-page { background: var(--s-bg); }
-:root { --s-text: #22242b; --s-muted: #6b6558; --s-line: #d6cbb3; --s-bg: #f6f1e6; --s-accent: #c9392b; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --s-text: #e6e3da; --s-muted: #8f97ad; --s-line: #2a3552; --s-bg: #0f1628; --s-accent: #e8b35a; }
+:root {
+  /* Cambria where installed, Caladea (its metric-compatible web twin) elsewhere; Source Sans light for text */
+  --s-head: Cambria, "Caladea", Georgia, serif;
+  --s-body: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
 }
-:root[data-theme="dark"] { --s-text: #e6e3da; --s-muted: #8f97ad; --s-line: #2a3552; --s-bg: #0f1628; --s-accent: #e8b35a; }
+:root { --s-text: #1f1f1f; --s-muted: #666; --s-line: #e2e2e2; --s-bg: #fff; --s-accent: #2f4470; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --s-text: #e8e8e8; --s-muted: #9a9a9a; --s-line: #2c2c2c; --s-bg: #121212; --s-accent: #9db4e6; }
+}
+:root[data-theme="dark"] { --s-text: #e8e8e8; --s-muted: #9a9a9a; --s-line: #2c2c2c; --s-bg: #121212; --s-accent: #9db4e6; }
 html.simple .room-page .m-site {
   display: block; min-height: 100vh; padding: 0 1.5rem 5rem;
   background: var(--s-bg); color: var(--s-text);
-  font-family: var(--f-body); font-size: 1.06rem; line-height: 1.6;
+  font-family: var(--s-body); font-weight: 300; font-size: 1.1rem; line-height: 1.6;
 }
 .m-site a { color: inherit; text-decoration: underline; text-decoration-color: var(--s-line); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
 .m-site a:hover { color: var(--s-accent); text-decoration-color: currentColor; }
 .m-site ::selection { background: var(--s-accent); color: var(--s-bg); }
 .s-tools { position: absolute; top: 1.2rem; right: 1.5rem; display: flex; gap: 1.2rem; }
 .s-tool {
-  font: inherit; font-size: 0.95rem; font-style: italic; color: var(--s-muted); background: none; border: 0; padding: 0; cursor: pointer;
+  font: inherit; font-size: 0.98rem; font-style: italic; color: var(--s-muted); background: none; border: 0; padding: 0; cursor: pointer;
 }
 .s-tool:hover { color: var(--s-accent); }
 .s-page { max-width: 50rem; margin: 0 auto; }
 .s-intro, .s-sec { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 2rem; }
-.s-intro { padding-top: 5rem; align-items: center; }
-.s-thumb { padding: 0; border: 0; background: none; cursor: pointer; display: block; }
-.s-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 38% 60%; border-radius: 3px; border: 1px solid var(--s-line); transition: transform .2s var(--ease, ease); }
-.s-thumb:hover img { transform: scale(1.03); }
+.s-intro { padding-top: 5rem; }
+.s-intro > div { grid-column: 2; }
 .s-page h1, .s-page h2, .s-page h3 { margin: 0; font-weight: 400; }
-.s-page h1 { font-family: var(--f-display); font-size: 2.4rem; font-weight: 500; line-height: 1.15; letter-spacing: .01em; margin-bottom: 0.5rem; }
+.s-page h1 { font-family: var(--s-head); font-size: 2.6rem; font-weight: 400; line-height: 1.15; letter-spacing: 0; margin-bottom: 0.5rem; }
 .s-page p { margin: 0 0 0.8rem; text-wrap: pretty; }
 .s-muted { color: var(--s-muted); }
 .s-links { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; }
 .s-links li:not(:last-child)::after { content: "·"; margin: 0 0.6em; color: var(--s-muted); }
 .s-sec { margin-top: 2.6rem; padding-top: 1.5rem; border-top: 1px solid var(--s-line); row-gap: 1.2rem; }
 .s-sec > * { grid-column: 2; }
-.s-sec > h2 { grid-column: 1; grid-row: 1; align-self: start; font-family: var(--f-display); font-size: 1.05rem; font-weight: 500; letter-spacing: .02em; text-transform: capitalize; line-height: 1.5; }
-.s-kanji { display: block; font-size: 0.8rem; color: var(--s-accent); letter-spacing: .12em; line-height: 1.3; }
+.s-sec > h2 { grid-column: 1; grid-row: 1; align-self: start; font-family: var(--s-head); font-size: 1.15rem; font-weight: 400; letter-spacing: 0; text-transform: capitalize; line-height: 1.5; }
 .s-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; }
-.s-head h3 { font-size: 1.06rem; font-weight: 600; line-height: 1.35; text-wrap: pretty; }
+.s-head h3 { font-family: var(--s-head); font-size: 1.12rem; font-weight: 400; line-height: 1.35; text-wrap: pretty; }
 .s-right { flex-shrink: 0; max-width: 40%; text-align: right; font-size: 0.95rem; font-style: italic; color: var(--s-muted); font-variant-numeric: tabular-nums; }
 .s-entry .s-meta { margin: 0.15rem 0 0; font-size: 0.95rem; color: var(--s-muted); }
 .s-entry > p:not(.s-meta) { margin: 0.2rem 0 0; color: var(--s-muted); }
@@ -520,10 +521,9 @@ html.simple .room-page .m-site {
   html, html:has(.room-page.fill), body.room-page.fill { overflow: visible; height: auto; }
   .room-page .room-stage, .room-page .colophon { display: none; }
   .room-page .m-site { display: block; }
-  .s-room, .s-thumb { display: none; }
-  .s-intro, .s-sec { display: block; }
+  .s-room,   .s-intro, .s-sec { display: block; }
   .s-intro { padding-top: 3.5rem; }
-  .s-sec > h2 { margin-bottom: 1rem; display: flex; align-items: baseline; gap: .6rem; }
+  .s-sec > h2 { margin-bottom: 1rem; }
   .s-sec > * + * { margin-top: 1.1rem; }
   .s-sec > h2 + * { margin-top: 0; }
 }
