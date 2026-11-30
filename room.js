@@ -402,8 +402,16 @@
   if ((S.coursework || []).length) {
     const x = sec(simple, "coursework", "coursework");
     const dl = el("dl", { class: "s-courses" });
-    S.coursework.forEach(c => dl.append(el("dt", {}, c.code), el("dd", {}, c.name)));
+    S.coursework.forEach(c => dl.append(el("dt", c.more ? { class: "s-more" } : {}, c.code), el("dd", c.more ? { class: "s-more" } : {}, c.name)));
     x.append(dl);
+    if (S.coursework.some(c => c.more)) {
+      const btn = el("button", { type: "button", class: "s-tool s-all", "aria-expanded": "false" }, "show all");
+      btn.addEventListener("click", () => {
+        const open = dl.classList.toggle("all");
+        btn.textContent = open ? "show fewer" : "show all"; btn.setAttribute("aria-expanded", String(open));
+      });
+      x.append(btn);
+    }
   }
 
   /* light / dark switch */

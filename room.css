@@ -518,6 +518,8 @@ html.simple .room-page .m-site {
 .s-entry > p:not(.s-meta) { margin: 0.4rem 0 0; }
 .s-courses { display: grid; grid-template-columns: 13ch 1fr; gap: 0.3rem 1rem; margin: 0; }
 .s-courses dt { color: var(--s-muted); }
+.s-courses:not(.all) .s-more { display: none; }
+.s-all { margin-top: 0.9rem; }
 .s-courses dd { margin: 0; text-wrap: pretty; }
 
 @media (max-width: 820px) {

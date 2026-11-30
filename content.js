@@ -18,22 +18,29 @@ window.SITE = {
     { role: "Executive Vice President, Nest Strategies Consulting", when: "Jan 2023 – Jan 2025", blurb: "Led client development for a student consulting group." },
   ],
   /* Coursework rows on the simple page: code on the left, course name on the right.
-     Sources: resume and your edits (Stanford), Summer 2026 enrollment notes (UCSF), JHU syllabus, problem sets
-     and statement of purpose (Johns Hopkins).
-     TODO [CONFIRM]: course codes for Foundations of Causal Machine Learning and the JHU rows shown as "JHU",
-     the school for Foundations of Causal Machine Learning, and that EPI 232 and BIOSTAT 212 were taken. */
+     Rows with more: true are hidden until the visitor clicks "show all". */
   coursework: [
-    { code: "BIOMEDIN 215", name: "Data Science for Medicine (Stanford)" },
-    { code: "Stanford", name: "Foundations of Causal Machine Learning" },
-    { code: "DATASCI 202", name: "Opportunities and Challenges of Complex Biomedical Data" },
-    { code: "BIOSTAT 212", name: "Statistical Computing in Clinical Research" },
-    { code: "EPI 232", name: "Introduction to Clinical Informatics" },
-    { code: "JHU", name: "Mathematical and Computational Foundations of Data Science" },
-    { code: "JHU", name: "Real Analysis I" },
-    { code: "JHU", name: "Differential Equations" },
+    { code: "BMDS 215", name: "Data Science for Medicine" },
+    { code: "BIOSTAT 200", name: "Introduction to Biostatistics", more: true },
+    { code: "BIOSTAT 212", name: "Introduction to Statistical Computing in Clinical Research", more: true },
+    { code: "DATASCI 213", name: "Programming for Health Data Science in R I", more: true },
+    { code: "DATASCI 214", name: "Programming for Health Data Science in R II", more: true },
+    { code: "DATASCI 217", name: "Python for Data Science", more: true },
+    { code: "AS.110.445", name: "Mathematical and Computational Foundations of Data Science" },
+    { code: "AS.110.405", name: "Real Analysis I" },
+    { code: "AS.110.302", name: "Differential Equations with Applications" },
     { code: "AS.110.201", name: "Linear Algebra" },
-    { code: "JHU", name: "Econometrics" },
-    { code: "JHU", name: "Sex, Drugs, and Dynamic Optimization: The Economics of Risky Behavior (structural econometrics)" },
+    { code: "EN.553.361", name: "Introduction to Optimization" },
+    { code: "AS.180.334", name: "Econometrics" },
+    { code: "AS.180.363", name: "Sex, Drugs and Dynamic Optimization" },
+    { code: "AS.180.382", name: "Decisions in Health Care" },
+    { code: "AS.280.347", name: "Health Data Analysis Practicum" },
+    { code: "PH.223.626", name: "Digital Health Topics", more: true },
+    { code: "PH.308.630", name: "US Pharmaceutical Policy", more: true },
+    { code: "PH.180.627", name: "Lessons Learned from the 1918 Pandemic Flu", more: true },
+    { code: "AS.200.213", name: "The Psychology of Evil", more: true },
+    { code: "AS.190.451", name: "Geopolitics", more: true },
+    { code: "AS.220.220", name: "Reading Korean Literature", more: true },
   ],
   education: [
     { school: "University of California, San Francisco", when: "2026 – 2028", degree: "M.S. Health Data Science" },
