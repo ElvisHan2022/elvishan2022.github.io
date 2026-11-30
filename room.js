@@ -399,6 +399,12 @@
     const x = sec(simple, "education", "education");
     S.education.forEach(e => x.append(row(e.school, e.when, null, e.degree)));
   }
+  if ((S.coursework || []).length) {
+    const x = sec(simple, "coursework", "coursework");
+    const dl = el("dl", { class: "s-courses" });
+    S.coursework.forEach(c => dl.append(el("dt", {}, c.code), el("dd", {}, c.name)));
+    x.append(dl);
+  }
 
   /* light / dark switch */
   const themeBtn = $("#s-theme");

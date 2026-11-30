@@ -17,6 +17,21 @@ window.SITE = {
     { role: "Management Consultant Intern, Beeline", when: "Jul – Aug 2023", blurb: "Clinical adoption research across eight South African health systems." },
     { role: "Executive Vice President, Nest Strategies Consulting", when: "Jan 2023 – Jan 2025", blurb: "Led client development for a student consulting group." },
   ],
+  /* Coursework rows on the simple page: code on the left, course name on the right.
+     Sources: resume (Stanford), Summer 2026 enrollment notes (UCSF), spring 2026 coursework (Johns Hopkins).
+     TODO [CONFIRM]: Stanford course code for Foundation Models for Healthcare, Johns Hopkins course codes,
+     and that EPI 232 and BIOSTAT 212 were taken (they were listed as selected electives). */
+  coursework: [
+    { code: "BIOMEDIN 215", name: "Data Science for Medicine (Stanford)" },
+    { code: "Stanford", name: "Foundation Models for Healthcare" },
+    { code: "DATASCI 202", name: "Opportunities and Challenges of Complex Biomedical Data" },
+    { code: "DATASCI 213", name: "Programming in R" },
+    { code: "BIOSTAT 212", name: "Statistical Computing in Clinical Research" },
+    { code: "EPI 232", name: "Introduction to Clinical Informatics" },
+    { code: "JHU", name: "Mathematical and Computational Foundations of Data Science" },
+    { code: "JHU", name: "Real Analysis I" },
+    { code: "JHU", name: "Differential Equations" },
+  ],
   education: [
     { school: "University of California, San Francisco", when: "2026 – 2028", degree: "M.S. Health Data Science" },
     { school: "Stanford University", when: "2026 – 2028", degree: "Visiting exchange student, Biomedical Data Science" },

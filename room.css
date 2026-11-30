@@ -516,6 +516,9 @@ html.simple .room-page .m-site {
 .s-entry .s-meta { margin: 0.15rem 0 0; font-size: 0.85rem; color: var(--s-muted); }
 .s-sec > .s-meta { font-size: 0.85rem; color: var(--s-muted); }
 .s-entry > p:not(.s-meta) { margin: 0.4rem 0 0; }
+.s-courses { display: grid; grid-template-columns: 13ch 1fr; gap: 0.3rem 1rem; margin: 0; }
+.s-courses dt { color: var(--s-muted); }
+.s-courses dd { margin: 0; text-wrap: pretty; }
 
 @media (max-width: 820px) {
   html, html:has(.room-page.fill), body.room-page.fill { overflow: visible; height: auto; }
