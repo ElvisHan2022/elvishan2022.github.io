@@ -15,8 +15,9 @@ window.SITE = {
     linkedin: "https://www.linkedin.com/in/elvis-han",
   },
 
-  /* A short line shown in the top strip. Update whenever it changes. */
-  now: "MS Health Data Science at UCSF · two workshop papers accepted at NeurIPS 2026 · reading for CS229",
+  /* Shown by the alarm clock (Now) and in the map's top strip. Update whenever it changes. */
+  now: "First-year MS student in Health Data Science at UCSF and a visiting exchange student at Stanford, where I took BIOMEDIN 215 (Data Science for Medicine) this fall. Right now I am leading an LLM-versus-human alignment study in Peter Washington's TECH Lab and scoping a capstone on fusing wearable and EHR data for health equity, and preparing two posters for the NeurIPS 2026 New in ML workshop in December. Will be in Paris in December!",
+  nowUpdated: "November 2026",
 
   rooms: [
     /* ---------------------------------------------------- */

@@ -351,6 +351,7 @@
   function renderNow() {
     const frag = document.createDocumentFragment();
     frag.append(el("p", {}, S.now || ""));
+    if (S.nowUpdated) frag.append(el("p", { class: "intro" }, "Updated " + S.nowUpdated + "."));
     if (reading.length) {
       frag.append(el("h3", {}, "Reading right now"));
       const ul = el("ul"); reading.forEach(b => ul.append(el("li", {}, b.title + (b.author ? ", " + b.author : "")))); frag.append(ul);
