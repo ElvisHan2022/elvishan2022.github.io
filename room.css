@@ -181,8 +181,8 @@ html:has(.room-page.fill) { overflow: hidden; height: 100%; }
 .scene-wrap { position: absolute; inset: 0; display: grid; place-items: center; padding: 10px 12px; }
 .room-stage { background: radial-gradient(120% 90% at 50% 40%, #2a2419 0%, var(--ground) 70%); }
 .scene { position: relative; overflow: hidden;
-  width: min(100%, calc((100vh - 90px) * (2752 / 1536)));
-  aspect-ratio: 2752 / 1536;
+  width: min(100%, calc((100vh - 90px) * (2688 / 1520)));
+  aspect-ratio: 2688 / 1520;
   max-height: 100%;
   overflow: hidden;
   border-radius: 4px;

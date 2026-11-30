@@ -1,6 +1,6 @@
 # elvishan.dev (working name)
 
-A personal site drawn as a bedroom: a painted room where every object opens a section. The bookshelf opens the reading list, the laptop opens research, the papers on the floor open publications, the boxes on the shelf open builds, the low shelf opens writing, the CD rack opens music, the projector opens movies, the plant opens contact. An older floorplan view lives at `map.html`.
+A personal site drawn as a bedroom: a painted room where every object opens a section. The bookshelf opens the reading list, the laptop opens research, the papers on the floor open publications, the boxes on the shelf open builds, the open journal opens writing, the album covers open music, the projector opens movies, the plant opens contact. An older floorplan view lives at `map.html`.
 
 No framework, no build step. The files:
 
@@ -75,11 +75,11 @@ The `now` string in `content.js` still drives the "Now" panel; it is no longer s
 
 ## Moving or adding a hotspot in the room
 
-Hotspots are `<rect class="hs" data-spot="...">` elements inside the SVG in `index.html`, drawn on a 2000 × 1116 grid laid over the painting (x runs left to right, y top to bottom). To move one, change its x, y, width, height. To add one, copy a rect, give it a new `data-spot` id, then add a matching entry to the `SPOTS` list at the top of `room.js` (kanji, title, subtitle, and either `room: "<id from content.js>"` or `view: "<built-in view>"`).
+Hotspots are `<rect class="hs" data-spot="...">` elements inside the SVG in `index.html`, drawn on a 2000 × 1131 grid laid over the painting (x runs left to right, y top to bottom). To move one, change its x, y, width, height. To add one, copy a rect, give it a new `data-spot` id, then add a matching entry to the `SPOTS` list at the top of `room.js` (kanji, title, subtitle, and either `room: "<id from content.js>"` or `view: "<built-in view>"`).
 
 ## Replacing the painting
 
-Drop a new image at `img/home.jpg`. If its proportions differ from 2752 × 1536, update the `width`/`height` on the `<img>` in `index.html` and the `aspect-ratio` and `width` calc in `room.css`, then re-trace the hotspots.
+Drop a new image at `img/home.jpg`. If its proportions differ from 2688 × 1520, update the `width`/`height` on the `<img>` in `index.html` and the `aspect-ratio` and `width` calc in `room.css`, then re-trace the hotspots.
 
 ## Writing (blog posts hosted elsewhere)
 
@@ -156,7 +156,7 @@ Panel tag keywords and publication status bubbles reuse the same rounded style o
 | A blog post or a profile link | `posts.js` | `POSTS.items` and `POSTS.feeds` |
 | An album or cover art | `music.js` | `MUSIC.items`; image file in `img/music/` |
 | The name or one-line description of a clickable object | `room.js` | the `SPOTS` list at the top |
-| Where an object's clickable box sits on the painting | `index.html` | the `<rect class="hs">` list, on a 2000 × 1116 grid |
+| Where an object's clickable box sits on the painting | `index.html` | the `<rect class="hs">` list, on a 2000 × 1131 grid |
 | The color and strength of the hover outline | `room.css` | the four `--hs-*` variables |
 | The beige floating panels and buttons | `room.css` | the six `--chrome-*` variables |
 | The help card text | `index.html` | `<aside class="help">` |

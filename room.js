@@ -15,7 +15,7 @@
     { id: "research",     kanji: "机",   title: "Research",          sub: "The laptop. What is open right now.",            room: "research" },
     { id: "publications", kanji: "紙",   title: "Papers on the floor", sub: "Publications and abstracts.",    room: "publications" },
     { id: "builds",       kanji: "箱",   title: "Builds",            sub: "The boxes on top of the shelf. Things I made.",   room: "builds" },
-    { id: "writing",      kanji: "文",   title: "Writing",           sub: "The low shelf. Posts on Substack.",        view: "writing" },
+    { id: "writing",      kanji: "文",   title: "Writing",           sub: "The open journal. Posts on Substack.",        view: "writing" },
     { id: "music",        kanji: "音",   title: "Music",             sub: "CDs and album covers.",                          view: "music" },
     { id: "movies",       kanji: "映",   title: "Movies",            sub: "The projector. Points at the wall you cannot see.", view: "movies" },
     { id: "outdoor",      kanji: "外",   title: "Outside",           sub: "Volleyball, hiking, the gym. A second room, coming.", view: "outdoor" },
