@@ -10,6 +10,13 @@ window.SITE = {
   location: "San Francisco",
   /* Simple page: one line under the name, and the education rows. */
   blurb: "Health Data Science at UCSF and Stanford, interested in evaluating AI and wearables in health care.",
+  experience: [
+    { role: "Graduate Student Researcher, UCSF TECH Lab", when: "Aug 2026 – Present", blurb: "How well LLMs align with human raters in digital health research." },
+    { role: "Product Analytics & Workflow Design Intern, JPMorgan Chase", when: "Jun – Aug 2025", blurb: "Automated data access audits and a sprint-health dashboard." },
+    { role: "Economics Intern, U.S. Food and Drug Administration", when: "Jan – May 2025", blurb: "Regulatory impact analyses and approval timelines across expedited pathways." },
+    { role: "Management Consultant Intern, Beeline", when: "Jul – Aug 2023", blurb: "Clinical adoption research across eight South African health systems." },
+    { role: "Executive Vice President, Nest Strategies Consulting", when: "Jan 2023 – Jan 2025", blurb: "Led client development for a student consulting group." },
+  ],
   education: [
     { school: "University of California, San Francisco", when: "2026 – 2028", degree: "M.S. Health Data Science" },
     { school: "Stanford University", when: "2026 – 2028", degree: "Visiting exchange student, Biomedical Data Science" },
@@ -69,12 +76,14 @@ window.SITE = {
         /* TODO [CONFIRM he wants this listed publicly] */
         { type: "entry",
           title: "AI-READI type 2 diabetes dataset",
+          simple: false,
           short: "AI-READI diabetes data", when: "Nov 2026", blurb: "Wearable and multimodal data for type 2 diabetes research.",
           meta: "FAIRhub · Nov 2026 · data in hand, analysis not yet started",
           text: "Secured approved access to the AI-READI flagship dataset (FAIRhub) in November 2026 for wearable and multimodal diabetes research.",
           tags: ["wearables", "diabetes", "multimodal data"] },
         { type: "entry",
           title: "Healthcare AI research landscape",
+          simple: false,
           short: "Healthcare AI research landscape", when: "Oct 2026", blurb: "Which healthcare AI research areas are crowded and which are rising.",
           meta: "Oct 2026 · v0 complete",
           text: "A consulting-style map of which healthcare AI research areas are crowded versus gaining momentum, built from publication counts across PubMed, arXiv, medRxiv, bioRxiv, and major journals and venues.",
@@ -94,6 +103,7 @@ window.SITE = {
           tags: ["All of Us", "causal inference", "sleep"] },
         { type: "entry",
           title: "Time to approval under FDA expedited pathways",
+          simple: false,
           short: "Expedited drug approvals, FDA", when: "Jan – May 2025", blurb: "How much time each expedited pathway saves.",
           meta: "U.S. Food and Drug Administration · Office of the Commissioner · Jan to May 2025",
           text: "I assembled IND-to-NDA development timelines for more than 200 applications to estimate the time saved under each FDA expedited pathway, and built a scraper that extracted fifteen years of Regulatory Impact Analyses from FDA archives into an analyzable dataset.",
@@ -130,21 +140,14 @@ window.SITE = {
           status: "Accepted",
           link: "https://github.com/ElvisHan2022/nurse-stress-analysis",
           text: "Positive-unlabeled learning with self-supervised pretraining and leave-one-subject-out evaluation on the 15-nurse E4 dataset." },
-        /* TODO [CONFIRM title] [CONFIRM one-line description and co-authors] */
+        /* Resume lists this as "Rare Disease Drug Repurposing with Auditable Abstention", poster at New in ML @ NeurIPS 2026,
+           which is the "abstention paper" in the Nov 2026 brief. TODO [CONFIRM exact paper title and co-authors]. */
         { type: "pub",
-          title: "Abstention paper [title to confirm]",
-          short: "Abstention paper [title to confirm]", when: "Accepted", blurb: "NeurIPS 2026 New in ML, poster.",
+          title: "Rare disease drug repurposing with auditable abstention",
+          short: "Rare disease drug repurposing with auditable abstention", when: "Accepted", blurb: "NeurIPS 2026 New in ML, poster.",
           venue: "Poster, NeurIPS 2026 Workshop: New in ML, December 2026",
           status: "Accepted",
-          text: "" },
-        /* TODO [CONFIRM]: the brief lists two New in ML posters (nurse stress and abstention). Is this entry the
-           abstention paper, a third accepted paper, or no longer at New in ML? Merge or update before publishing. */
-        { type: "pub",
-          title: "A provenance-aware platform for rare disease drug repurposing",
-          short: "Rare disease drug repurposing", when: "Accepted", blurb: "NeurIPS 2026 New in ML.",
-          venue: "NewInML workshop at NeurIPS 2026",
-          status: "Accepted, NeurIPS 2026 workshop",
-          text: "Ranks existing therapeutics against rare disease targets by integrating Open Targets, ClinicalTrials.gov, and Convoke, and traces each recommendation to the rule that produced it." },
+          text: "Combines Open Targets and ClinicalTrials.gov data with LLMs on AWS Bedrock, with a PASS/FAIL/ABSTAIN guardrail that withholds low-evidence recommendations and traces each output to its source rule." },
         /* TODO [CONFIRM venue and current status]. If this is the same work as the BBSW sleep onset latency abstract below, merge them.
            Title in the brief began "N/Early ..."; the "N/" was dropped as a likely typo. */
         { type: "pub",
@@ -206,12 +209,14 @@ window.SITE = {
           tags: ["agents", "LLMs", "hackathon"] },
         { type: "entry",
           title: "FDA Regulatory Impact Analysis scraper",
+          simple: false,
           short: "FDA regulatory scraper", when: "2025", blurb: "Fifteen years of regulatory impact analyses as one dataset.",
           meta: "FDA Office of the Commissioner · 2025",
           text: "A Python scraper that extracts Regulatory Impact Analyses from FDA archives into a fifteen-year dataset, reducing manual lookup time by roughly half.",
           tags: ["Python", "scraping", "public data"] },
         { type: "entry",
           title: "Audit automation and team metrics",
+          simple: false,
           short: "Audit automation, JPMorgan Chase", when: "Summer 2025", blurb: "Automated access audits, 95 percent faster.",
           meta: "JPMorgan Chase · data governance · Summer 2025",
           text: "Routing rules in Alteryx over Snowflake that automate a manual account-access audit, reducing audit time by 95 percent, and SQL and JQL pipelines over a year of Jira task data feeding a sprint-health dashboard.",

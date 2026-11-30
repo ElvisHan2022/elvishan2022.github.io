@@ -380,56 +380,25 @@
     el("div", { class: "s-head" }, el("h3", {}, title), right ? el("span", { class: "s-right" }, right) : null),
     below && [].concat(below).length ? el("p", { class: "s-meta" }, ...[].concat(below)) : null,
     text ? el("p", {}, text) : null);
-  const sec = (root, id, title) => { const x = el("section", { class: "s-sec", id: root.id === "s-simple" ? id : "full-" + id }, el("h2", {}, title)); root.append(x); return x; };
+  const sec = (root, id, title) => { const x = el("section", { class: "s-sec", id }, el("h2", {}, title)); root.append(x); return x; };
   const items = id => blocksOf(id).filter(b => b.type === "entry" || b.type === "pub");
 
-  /* simple: name, one line, links, then short rows */
+  /* name, one line, links, then short rows; entries marked simple: false stay in the room only */
   const simple = $("#s-simple");
   simple.append(el("section", { class: "s-intro" }, el("h1", {}, S.name), S.blurb ? el("p", { class: "s-muted" }, S.blurb) : null, contactLinks()));
+  if ((S.experience || []).length) {
+    const x = sec(simple, "experience", "experience");
+    S.experience.forEach(e => x.append(row(e.role, e.when, null, e.blurb)));
+  }
   [["research", "research"], ["publications", "publications"], ["builds", "builds"]].forEach(([id, title]) => {
-    const list = items(id); if (!list.length) return;
+    const list = items(id).filter(b => b.simple !== false); if (!list.length) return;
     const x = sec(simple, id, title);
-    list.forEach(b => x.append(el("div", { class: "s-entry" },
-      el("div", { class: "s-head" }, el("h3", {}, b.link ? ext(b.link, b.short || b.title) : (b.short || b.title)), el("span", { class: "s-right" }, b.when || b.status || "")),
-      el("p", {}, b.blurb || ""))));
+    list.forEach(b => x.append(row(b.link ? ext(b.link, b.short || b.title) : (b.short || b.title), b.when || b.status || "", null, b.blurb || "")));
   });
   if ((S.education || []).length) {
     const x = sec(simple, "education", "education");
     S.education.forEach(e => x.append(row(e.school, e.when, null, e.degree)));
   }
-
-  /* full: About paragraphs, Now, full entries, reading */
-  const full = $("#s-full");
-  const intro = el("section", { class: "s-intro" }, el("h1", {}, S.name));
-  blocksOf("about").filter(b => b.type === "p").forEach(b => intro.append(el("p", { class: "s-muted" }, b.text)));
-  intro.append(contactLinks()); full.append(intro);
-  if (S.now) {
-    const x = sec(full, "now", "now");
-    x.append(el("p", {}, S.now));
-    if (S.nowUpdated) x.append(el("p", { class: "s-meta" }, "Updated " + S.nowUpdated + "."));
-  }
-  [["research", "research"], ["publications", "publications"], ["builds", "builds"]].forEach(([id, title]) => {
-    const list = items(id); if (!list.length) return;
-    const x = sec(full, id, title);
-    list.forEach(b => x.append(b.type === "pub"
-      ? row(b.title, b.status || "", [b.venue, b.link ? ext(b.link, linkLabel(b.link)) : null].filter(Boolean).reduce((a, v, i) => (i && a.push(" · "), a.push(v), a), []), b.text)
-      : row(b.title, b.link ? ext(b.link, linkLabel(b.link)) : "", b.meta, b.text)));
-  });
-  if (reading.length) {
-    const x = sec(full, "reading", "reading");
-    x.append(el("p", {}, reading.map(b => b.title + (b.author ? " (" + b.author + ")" : "")).join(", ") + "."));
-  }
-
-  /* simple / full switch, remembered per visitor */
-  function setMode(m) {
-    m = m === "full" ? "full" : "simple";
-    simple.hidden = m !== "simple"; full.hidden = m !== "full";
-    document.querySelectorAll(".s-tool[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === m)));
-    try { localStorage.setItem("detail", m); } catch (e) {}
-  }
-  document.querySelectorAll(".s-tool[data-mode]").forEach(b => b.addEventListener("click", () => { setMode(b.dataset.mode); window.scrollTo(0, 0); }));
-  let savedMode = null; try { savedMode = localStorage.getItem("detail"); } catch (e) {}
-  setMode(savedMode);
 
   /* light / dark switch */
   const themeBtn = $("#s-theme");
